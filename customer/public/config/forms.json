@@ -1,0 +1,22 @@
+[
+  {
+    "id": "service-request",
+    "title": "Request a service",
+    "fields": [
+      {
+        "name": "customerName",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter your name"
+      },
+      {
+        "name": "details",
+        "label": "Request details",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "Describe what you need"
+      }
+    ]
+  }
+]

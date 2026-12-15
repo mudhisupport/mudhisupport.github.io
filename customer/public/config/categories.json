@@ -1,0 +1,5 @@
+[
+  { "id": "printing", "name": "Document Services" },
+  { "id": "digital-assistance", "name": "Digital Services" },
+  { "id": "stationery", "name": "Stationery Supplies" }
+]

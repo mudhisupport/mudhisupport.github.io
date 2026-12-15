@@ -1,0 +1,29 @@
+[
+  {
+    "id": "printing",
+    "name": "Document Services",
+    "description": "Printing and copying for school, work, and everyday business needs.",
+    "category": "Printing",
+    "icon": "document",
+    "status": "active",
+    "formId": "service-request"
+  },
+  {
+    "id": "typing",
+    "name": "Digital Assistance",
+    "description": "Friendly help preparing and organizing your digital documents.",
+    "category": "Digital assistance",
+    "icon": "digital",
+    "status": "active",
+    "formId": "service-request"
+  },
+  {
+    "id": "stationery",
+    "name": "Stationery Supplies",
+    "description": "Everyday school and office stationery for work, learning, and home.",
+    "category": "Stationery",
+    "icon": "stationery",
+    "status": "active",
+    "formId": "service-request"
+  }
+]
