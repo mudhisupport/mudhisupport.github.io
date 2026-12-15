@@ -23,12 +23,17 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: customer/package-lock.json
+      - name: Install dependencies
+        working-directory: customer
+        run: npm ci
+      - name: Build
+        working-directory: customer
+        run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: customer/dist
 
   deploy:
     needs: build
