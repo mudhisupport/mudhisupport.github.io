@@ -92,7 +92,7 @@ function App() {
             </div>
           </details>
           <a href="#resources">Resources</a>
-          <a href="#about">About</a>
+          <a href="#about">About.</a>
           <a href="#contact">Contact</a>
           <button className="help-button" type="button" onClick={() => openRequest()}><FontAwesomeIcon icon={faHeadset} aria-hidden="true" /> Get Help</button>
         </nav>
