@@ -16,6 +16,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from 'react'
 import RequestDialog from './components/RequestDialog'
+import normalizeWhatsAppNumber from './utils/normalizeWhatsAppNumber'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
@@ -94,7 +95,7 @@ function App() {
   }, [])
 
   const activeServices = config?.services.filter((service) => service.status === 'active') ?? []
-  const whatsappNumber = config?.settings.whatsappNumber?.replace(/\D/g, '') ?? ''
+  const whatsappNumber = normalizeWhatsAppNumber(config?.settings.whatsappNumber ?? '')
   const contactEmail = config?.settings.email?.trim() ?? ''
 
   function openRequest(service = null) {

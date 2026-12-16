@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import normalizeWhatsAppNumber from '../utils/normalizeWhatsAppNumber'
 import {
   faArrowUpRightFromSquare,
   faEnvelope,
@@ -87,7 +88,7 @@ export default function RequestDialog({ service, forms, settings, onClose }) {
 
   const form = forms.find((item) => item.id === service?.formId) ?? forms[0]
   const fields = form?.fields?.length ? form.fields : defaultFields
-  const whatsappNumber = settings.whatsappNumber?.replace(/\D/g, '')
+  const whatsappNumber = normalizeWhatsAppNumber(settings.whatsappNumber ?? '')
   const email = settings.email?.trim()
   const destination = service?.contactDestination
   const subject = `Service request: ${service?.name ?? 'General enquiry'}`
