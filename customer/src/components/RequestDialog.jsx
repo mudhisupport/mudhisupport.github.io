@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import normalizeWhatsAppNumber from '../utils/normalizeWhatsAppNumber'
 import {
   faArrowUpRightFromSquare,
   faEnvelope,
-  faMessage,
   faPaperclip,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
@@ -164,7 +164,7 @@ export default function RequestDialog({ service, forms, settings, onClose }) {
             <h3>Send your request</h3>
             <p>Choose a contact method. Your request will open ready to send in that app.</p>
             <div className="request-result-actions">
-              {whatsappUrl && <a className="contact-method whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faMessage} aria-hidden="true" /> Send via WhatsApp <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" /></a>}
+              {whatsappUrl && <a className="contact-method whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" /> Send via WhatsApp <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" /></a>}
               {emailUrl && <a className="contact-method email" href={emailUrl}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /> Send via email</a>}
             </div>
             {!whatsappUrl && !emailUrl && <p className="no-contact-note">WhatsApp and email are not configured. Please contact the site owner to add a contact method.</p>}

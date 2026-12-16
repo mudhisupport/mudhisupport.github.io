@@ -1,4 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   faArrowRight,
   faArrowUpRightFromSquare,
@@ -7,7 +8,6 @@ import {
   faFileLines,
   faHeadset,
   faLaptop,
-  faMessage,
   faPenRuler,
   faPrint,
   faStar,
@@ -249,7 +249,7 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <FontAwesomeIcon icon={faMessage} aria-hidden="true" /> WhatsApp
+                <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" /> WhatsApp
               </a>
             )}
             {contactEmail && (
