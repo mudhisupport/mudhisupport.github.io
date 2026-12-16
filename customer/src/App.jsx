@@ -3,9 +3,11 @@ import {
   faArrowRight,
   faArrowUpRightFromSquare,
   faChevronDown,
+  faEnvelope,
   faFileLines,
   faHeadset,
   faLaptop,
+  faMessage,
   faPenRuler,
   faPrint,
   faStar,
@@ -92,6 +94,9 @@ function App() {
   }, [])
 
   const activeServices = config?.services.filter((service) => service.status === 'active') ?? []
+  const whatsappNumber = config?.settings.whatsappNumber?.replace(/\D/g, '') ?? ''
+  const contactEmail = config?.settings.email?.trim() ?? ''
+
   function openRequest(service = null) {
     setRequestService(service)
   }
@@ -235,7 +240,27 @@ function App() {
             <h2>{config?.content.contact.title ?? 'How can we help you today?'}</h2>
             <p>{config?.content.contact.description ?? 'Get in touch with us for information about our services.'}</p>
           </div>
-          <button className="contact-button" type="button" onClick={() => openRequest()}>Contact Us</button>
+          <div className="contact-banner-actions">
+            {whatsappNumber && (
+              <a
+                className="contact-method whatsapp"
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello, I would like to know more about your services.')}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FontAwesomeIcon icon={faMessage} aria-hidden="true" /> WhatsApp
+              </a>
+            )}
+            {contactEmail && (
+              <a
+                className="contact-method email"
+                href={`mailto:${contactEmail}?subject=${encodeURIComponent('Contact Mester Stationary')}`}
+              >
+                <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /> Email
+              </a>
+            )}
+            <button className="contact-button" type="button" onClick={() => openRequest()}>Contact Us</button>
+          </div>
         </section>
       </main>
 

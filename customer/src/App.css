@@ -753,6 +753,15 @@
   margin: 0;
 }
 
+.contact-banner-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: flex-end;
+}
+
 .contact-button {
   background: #fff;
   border: 0;
@@ -760,6 +769,8 @@
   cursor: pointer;
   flex: 0 0 auto;
   font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
   padding: 12px 18px;
 }
 
@@ -1134,6 +1145,15 @@
     gap: 18px;
     margin: 36px 0;
     padding: 25px;
+  }
+
+  .contact-banner-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .contact-banner-actions > * {
+    min-height: 40px;
   }
 
   .contact-note {
