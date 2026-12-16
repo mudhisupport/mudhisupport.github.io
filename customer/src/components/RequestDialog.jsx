@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowUpRightFromSquare,
-  faCopy,
   faEnvelope,
   faMessage,
   faPaperclip,
@@ -79,7 +78,6 @@ function renderField(field) {
 export default function RequestDialog({ service, forms, settings, onClose }) {
   const dialogRef = useRef(null)
   const [preparedMessage, setPreparedMessage] = useState('')
-  const [copyStatus, setCopyStatus] = useState('')
   const [formError, setFormError] = useState('')
 
   useEffect(() => {
@@ -124,19 +122,7 @@ export default function RequestDialog({ service, forms, settings, onClose }) {
       lines.push(`Files to attach manually: ${fileNames.join(', ')}`)
     }
     setPreparedMessage(lines.join('\n'))
-    setCopyStatus('')
     setFormError('')
-  }
-
-  async function copyMessage() {
-    try {
-      await navigator.clipboard.writeText(preparedMessage)
-      setCopyStatus('Message copied.')
-      setFormError('')
-    } catch (copyError) {
-      setCopyStatus('')
-      setFormError(`Could not copy the message: ${copyError.message}`)
-    }
   }
 
   return (
@@ -169,21 +155,18 @@ export default function RequestDialog({ service, forms, settings, onClose }) {
             <p className="attachment-note"><FontAwesomeIcon icon={faPaperclip} aria-hidden="true" /> Attachments must be added manually after opening WhatsApp or email.</p>
           )}
           {formError && <p className="request-error" role="alert">{formError}</p>}
-          {copyStatus && <p className="request-success" role="status">{copyStatus}</p>}
-          <button className="button-primary request-submit" type="submit">Prepare request</button>
+          <button className="button-primary request-submit" type="submit">Choose how to send</button>
         </form>
 
         {preparedMessage && (
           <section className="request-result" aria-live="polite">
-            <h3>Your message is ready</h3>
-            <p>Review and send it using your chosen contact app.</p>
-            <textarea aria-label="Prepared request message" readOnly value={preparedMessage} rows="5" />
+            <h3>Send your request</h3>
+            <p>Choose a contact method. Your request will open ready to send in that app.</p>
             <div className="request-result-actions">
-              {whatsappUrl && <a className="contact-method whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faMessage} aria-hidden="true" /> Open WhatsApp <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" /></a>}
-              {emailUrl && <a className="contact-method email" href={emailUrl}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /> Open email</a>}
-              <button className="button-secondary" type="button" onClick={copyMessage}><FontAwesomeIcon icon={faCopy} aria-hidden="true" /> Copy message</button>
+              {whatsappUrl && <a className="contact-method whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faMessage} aria-hidden="true" /> Send via WhatsApp <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" /></a>}
+              {emailUrl && <a className="contact-method email" href={emailUrl}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /> Send via email</a>}
             </div>
-            {!whatsappUrl && !emailUrl && <p className="no-contact-note">No WhatsApp number or email is configured yet. You can copy this message and send it later.</p>}
+            {!whatsappUrl && !emailUrl && <p className="no-contact-note">WhatsApp and email are not configured. Please contact the site owner to add a contact method.</p>}
           </section>
         )}
       </div>

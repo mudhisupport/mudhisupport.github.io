@@ -868,8 +868,7 @@
 
 .request-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 .request-field select,
-.request-field textarea,
-.request-result textarea {
+.request-field textarea {
   background: #fff;
   border: 1px solid #dfe5f0;
   border-radius: 6px;
@@ -881,8 +880,7 @@
   width: 100%;
 }
 
-.request-field textarea,
-.request-result textarea {
+.request-field textarea {
   resize: vertical;
 }
 
@@ -927,8 +925,7 @@
   color: #526aab;
 }
 
-.request-error,
-.request-success {
+.request-error {
   border-radius: 6px;
   font-size: 10px;
   margin: 0;
@@ -938,11 +935,6 @@
 .request-error {
   background: #fff0ef;
   color: #a23b36;
-}
-
-.request-success {
-  background: #e9f8ef;
-  color: #21744a;
 }
 
 .request-submit {
@@ -972,11 +964,6 @@
   margin: 0 0 10px;
 }
 
-.request-result textarea {
-  background: #fff;
-  min-height: 100px;
-}
-
 .request-result-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1003,10 +990,6 @@
 .contact-method.email {
   background: #edf2ff;
   color: #2458bc;
-}
-
-.request-result-actions .button-secondary {
-  font-family: inherit;
 }
 
 .no-contact-note {
