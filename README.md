@@ -33,11 +33,11 @@ The server listens on port `3000` by default and exposes `GET /api/health`. Its 
 
 Public JSON files are in `customer/public/config/`. The customer app reads all six configuration files and renders the request form selected by each service. Request messages open WhatsApp or email when a destination is configured; otherwise customers can copy the prepared message.
 
-The Admin UI reads configuration from `http://localhost:5174/config/` during local development. Set `VITE_CUSTOMER_CONFIG_URL` to the customer site's public `/config/` directory when deploying the Admin UI. Both frontend dashboards check `GET /api/health` and show whether the Render API is reachable; this health check does not enable configuration publishing or request storage.
+The Admin UI reads configuration from `http://localhost:5174/config/` during local development and from the public `/config/` directory in production. Admin edits are staged in browser storage until explicitly published. The server validates the config and commits all six JSON files under `customer/public/config/`; that commit starts the GitHub Pages deployment workflow. The server requires an Admin access key and a GitHub token stored only in its hosting environment. Both frontend dashboards check `GET /api/health`; customer requests are not stored by the server.
 
 ## Current scope
 
-The Admin UI can manage services, forms and their fields, categories, content, resources, and settings. Saves are drafts in that browser's LocalStorage only; customers do not see them, and clearing browser storage removes them. Admin authentication, server authorization, validated publishing, and GitHub API integration remain future work. Do not treat the Admin UI as authenticated or expose a GitHub token in either frontend.
+The Admin UI can manage services, forms and their fields, categories, content, resources, and settings. Unpublished drafts are stored in that browser's LocalStorage; publishing sends the complete config through the authenticated server. Never expose a GitHub token in either frontend.
 
 Customer request attachments are not sent automatically; customers must attach them after opening WhatsApp or email. Requests are not stored in a database.
 
