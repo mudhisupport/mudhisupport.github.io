@@ -17,6 +17,7 @@ import RequestDialog from './components/RequestDialog'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
+const apiBaseUrl = (import.meta.env.VITE_API_URL || 'https://serve-i09s.onrender.com').replace(/\/+$/, '')
 
 const highlights = [
   { icon: faFileLines, title: 'Document Services', detail: 'Printing & Copying', color: 'blue' },
@@ -35,8 +36,11 @@ function App() {
   const [config, setConfig] = useState(null)
   const [error, setError] = useState('')
   const [requestService, setRequestService] = useState(undefined)
+  const [apiStatus, setApiStatus] = useState('checking')
 
   useEffect(() => {
+    let cancelled = false
+
     async function loadConfig() {
       try {
         const baseUrl = `${import.meta.env.BASE_URL}config/`
@@ -54,13 +58,37 @@ function App() {
         const [content, services, forms, resources, settings] = await Promise.all(
           responses.map((response) => response.json()),
         )
-        setConfig({ content, services, forms, resources, settings })
+        if (!cancelled) setConfig({ content, services, forms, resources, settings })
       } catch (loadError) {
-        setError(loadError.message)
+        if (!cancelled) setError(loadError.message)
       }
     }
 
     loadConfig()
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function checkApi() {
+      try {
+        const response = await fetch(`${apiBaseUrl}/api/health`)
+        if (!response.ok) {
+          throw new Error(`API health check failed (HTTP ${response.status}).`)
+        }
+        const health = await response.json()
+        if (health.status !== 'ok' || health.service !== 'mester-server') {
+          throw new Error('The configured API returned an unexpected health response.')
+        }
+        if (!cancelled) setApiStatus('connected')
+      } catch {
+        if (!cancelled) setApiStatus('unavailable')
+      }
+    }
+
+    checkApi()
+    return () => { cancelled = true }
   }, [])
 
   const activeServices = config?.services.filter((service) => service.status === 'active') ?? []
@@ -92,7 +120,7 @@ function App() {
             </div>
           </details>
           <a href="#resources">Resources</a>
-          <a href="#about">About.</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <button className="help-button" type="button" onClick={() => openRequest()}><FontAwesomeIcon icon={faHeadset} aria-hidden="true" /> Get Help</button>
         </nav>
@@ -223,6 +251,7 @@ function App() {
       <footer className="site-footer">
         <span>© {currentYear} Mester Stationary</span>
         <span>{config?.content.footer ?? 'Professional services, made easy.'}</span>
+        <span>Server: {apiStatus === 'checking' ? 'Connecting…' : apiStatus === 'connected' ? 'Connected' : 'Unavailable'}</span>
       </footer>
     </div>
   )
