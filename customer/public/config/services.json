@@ -28,5 +28,15 @@
     "status": "active",
     "formId": "service-request",
     "contactDestination": "both"
+  },
+  {
+    "id": "assignment-chapchap",
+    "name": "Assignment ChapChap",
+    "description": "Kazi tunaweza tumia Ai kiaha tunaludisha kwenye normal asilimia zero kabisa na mpangilio unaotaka na kama unayo majibu tunaweza kuclear vitu viwe sawa",
+    "category": "Online assignment, writing assignments kwa njia ya kutoa kopi sio handwriting,kazi zote za shule na chuo kwa haraka ",
+    "icon": "document",
+    "status": "active",
+    "formId": "service-request",
+    "contactDestination": "both"
   }
 ]
