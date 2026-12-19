@@ -6,7 +6,8 @@
     "category": "Printing",
     "icon": "document",
     "status": "active",
-    "formId": "service-request"
+    "formId": "service-request",
+    "contactDestination": "both"
   },
   {
     "id": "typing",
@@ -15,7 +16,8 @@
     "category": "Digital assistance",
     "icon": "digital",
     "status": "active",
-    "formId": "service-request"
+    "formId": "service-request",
+    "contactDestination": "both"
   },
   {
     "id": "stationery",
@@ -24,6 +26,7 @@
     "category": "Stationery",
     "icon": "stationery",
     "status": "active",
-    "formId": "service-request"
+    "formId": "service-request",
+    "contactDestination": "both"
   }
 ]
