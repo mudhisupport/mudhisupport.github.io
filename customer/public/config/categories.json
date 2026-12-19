@@ -10,5 +10,9 @@
   {
     "id": "stationery",
     "name": "Stationery Supplies"
+  },
+  {
+    "id": "assignment-chapchap",
+    "name": "Assignment ChapChap"
   }
 ]
