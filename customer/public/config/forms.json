@@ -1,22 +1,7 @@
 [
   {
-    "id": "service-request",
-    "title": "Request a service",
-    "fields": [
-      {
-        "name": "customerName",
-        "label": "Your name",
-        "type": "text",
-        "required": true,
-        "placeholder": "Enter your name"
-      },
-      {
-        "name": "details",
-        "label": "Request details",
-        "type": "textarea",
-        "required": true,
-        "placeholder": "Describe what you need"
-      }
-    ]
+    "id": "Kuomba Huduma na Kutuma Kazi ​Swali: Ninatuma vipi faili la kuchapisha (printing) au photocopy? ​Jibu: Tumia fomu ya Omba huduma au tuma faili lako la PDF/picha kupitia WhatsApp/Barua pepe, kisha taja ukubwa wa karatasi (A4/A3), rangi, na idadi ya nakala. ​Swali: Je, mnaandika (typing) na kuhariri nyaraka kama CV, barua, au ripoti? ​Jibu: Ndiyo. Weka maelezo ya kazi unayohitaji, na tutakupa makadirio ya muda na gharama kabla ya kuanza. ​Swali: Kazi inachukua muda gani kukamilika? ​Jibu: Kazi ndogo za printing/photocopy hufanyika muda huo huo; kazi kubwa au za design hupangwa kulingana na wingi wa kurasa na foleni. ​2. Bidhaa na Vifaa vya Stationery ​Swali: Ninaweza kuagiza vifaa vya shule au ofisi kwa wingi? ​Jibu: Ndiyo. Tunapokea oda za vifurushi vya wanafunzi, ofisi, na taasisi; andika orodha ya bidhaa na idadi ili tupange bei ya jumla. ​Swali: Nikikosa bidhaa fulani kwenye orodha, ninaweza kuuliza? ​Jibu: Ndiyo, tumia kitufe cha WhatsApp au Wasiliana Nasi kutuuliza upatikanaji wake. ​3. Bei, Malipo, na Uwasilishaji ​Swali: Bei zinahesabiwaje kabla ya malipo? ​Jibu: Bei hutegemea aina ya huduma, idadi ya kurasa/bidhaa, na mahitaji maalum kama lamination au binding. ​Swali: Mnapokea malipo gani? ​Jibu: Tunapokea malipo taslimu dukani na njia za kielektroniki zitakazothibitishwa wakati wa oda. ​Swali: Kuna utaratibu wa kuletewa mzigo au kuchukua mwenyewe? ​Jibu: Ndiyo, unaweza kuchukua dukani au kuomba usafiri/delivery kulingana na umbali na makubaliano. ​4. Faragha na Usalama wa Nyaraka ​Swali: Nyaraka zangu binafsi zinakuwa salama? ​Jibu: Ndiyo. Faili zako hutumika kwa ajili ya kazi uliyoomba pekee na hazishirikishwi kwa mtu mwingine.",
+    "title": "Naiomba huduma",
+    "fields": []
   }
 ]
