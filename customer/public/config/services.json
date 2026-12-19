@@ -11,12 +11,11 @@
   {
     "id": "typing",
     "name": "Digital Assistance",
-    "description": "We provide services such as online account management, phone systems and not just building them, business start-up advice and how to set up your business and networks to be successful in business.",
+    "description": "Friendly help preparing and organizing your digital documents.",
     "category": "Digital assistance",
     "icon": "digital",
     "status": "active",
-    "formId": "service-request",
-    "contactDestination": "whatsapp"
+    "formId": "service-request"
   },
   {
     "id": "stationery",
@@ -26,15 +25,5 @@
     "icon": "stationery",
     "status": "active",
     "formId": "service-request"
-  },
-  {
-    "id": "assignment-chap-chap",
-    "name": "Assignment chap chap",
-    "description": "A quick assignment preparation service for Doing it online, getting answers to questions and leaving the AI response systems to be normal, we are changing from handwriting to being as if it has been copied, giving a corner page, giving copy notes",
-    "category": "Stationery Supplies",
-    "icon": "document",
-    "status": "active",
-    "formId": "service-request",
-    "contactDestination": "both"
   }
 ]
